@@ -67,7 +67,28 @@ local function getStorage(storageIndex)
 end
 
 -------------------------------------------------------------------------------
+-- func: makedumpfolder
+-- desc: Makes the folder /finddump saves to - config\addons\find\ inside the
+--       Ashita install - if it isn't there yet. On a fresh install neither
+--       config\addons\ nor find\ exists, so it makes them one at a time.
+--       Runs when the addon loads, and again before each /finddump in case the
+--       folder was deleted while the game was running.
+-- returns: the folder path, ending in a backslash.
+-------------------------------------------------------------------------------
+local function makedumpfolder()
+    local addonsdir = AshitaCore:GetInstallPath() .. 'config\\addons\\';
+    local finddir   = addonsdir .. 'find\\';
+    for _, dir in ipairs({ addonsdir, finddir }) do
+        if (not ashita.fs.exists(dir)) then
+            ashita.fs.create_directory(dir);
+        end
+    end
+    return finddir;
+end
+
+-------------------------------------------------------------------------------
 ashita.events.register('load', 'load_cb', function()
+    makedumpfolder();
 end );
 
 -------------------------------------------------------------------------------
@@ -455,15 +476,15 @@ local function dumpfilename()
     return 'gear_dump_' .. name .. '.txt';
 end
 
------------------------------------------------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
 -- func: defaultdumppath
--- desc: Where a bare /finddump writes: Ashita's config folder for this addon.
---       Creates no folders and probes nothing; if the folder is missing,
---       dumptodisk prints an error telling the user to make it or pass a path.
+-- desc: Where a bare /finddump writes: Ashita's config folder for this addon
+--       (config\addons\find\). The folder is made when the addon loads;
+--       makedumpfolder() is called again here only as a safety net.
 -- returns: an absolute file path.
 -------------------------------------------------------------------------------
 local function defaultdumppath()
-    return AshitaCore:GetInstallPath() .. 'config\\addons\\find\\' .. dumpfilename();
+    return makedumpfolder() .. dumpfilename();
 end
 
 ---

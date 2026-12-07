@@ -18,9 +18,9 @@ Built for checking LuAshitacast gear profiles against items you actually own, of
 
 Writes to `config\addons\find\gear_dump_charactername.txt` inside your Ashita install folder.
 
-**You must create that folder first.** Ashita does not make it for you. Go to your Ashita install folder, open `config`, make a folder called `addons`, and inside that make one called `find`.
+You don't need to make that folder yourself. The addon creates it automatically the first time it loads.
 
-Or skip the folder and give it a path directly:
+Or give it a path of your own (the folder in the path must already exist):
 
     /finddump C:\path\to\gear_dump.txt
 
@@ -36,7 +36,9 @@ The filename includes your character name, so running it on a second character w
 
 ## Install
 
-Replace `find.lua` in your Ashita `addons\find\` folder with this one. Keep a backup of the original.
+1. Download the newest version from the **Releases** section on the right side of this page (the one marked **Latest**) and open the zip.
+2. Copy `find.lua` into your Ashita `addons\find\` folder, replacing the one there. Keep a backup of the original.
+3. In game, type `/addon reload find` (or restart the game). The new code doesn't run until the addon reloads.
 
 ## HorizonXI
 
